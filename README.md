@@ -71,6 +71,7 @@ Preços não são exibidos em nenhuma página.
 ├── projetos.html         # Projetos pontuais + galeria
 ├── sobre.html            # Sobre a empresa e o fundador
 ├── contato.html          # Canais e formulário → api/contato.php → WhatsApp
+├── pesquisa-mei.html     # Pesquisa de MVP (gestão para MEI) → api/pesquisa.php (noindex)
 ├── faq.html              # Perguntas frequentes (com schema FAQPage)
 ├── blog/index.html       # Blog (/blog/), noindex até o primeiro post
 ├── bio.html              # /bio: link da bio do Instagram (noindex, fora do sitemap)
@@ -91,6 +92,7 @@ Preços não são exibidos em nenhuma página.
 ├── js/visitas.js         # Medição de visitas (beacon para api/v.php)
 ├── api/leads.php         # Endpoint de recebimento dos leads
 ├── api/contato.php       # Formulário de /contato → Admin (mesmo webhook dos leads)
+├── api/pesquisa.php      # Pesquisa de /pesquisa-mei → Admin (mesmo webhook dos leads)
 ├── api/ebook.php         # Landing page do e-book → Admin (o Admin envia o e-mail)
 ├── api/leads-config.php  # Configuração compartilhada (leads, e-book, contato, health e visitas)
 ├── api/visitas.php       # Repasse das visitas ao Admin (funções)
@@ -436,6 +438,21 @@ já chega com "O que você precisa" selecionado.
 As listas de opções existem nos dois lados e **precisam mudar juntas**:
 `CONTACT_LABELS` em `js/main.js` e `CONTACT_SEGMENTS`, `CONTACT_NEEDS`,
 `CONTACT_VOLUMES` e `CONTACT_ENGAGEMENTS` em `api/contato.php`.
+
+### Pesquisa de MVP (`/pesquisa-mei` e `api/pesquisa.php`)
+
+Pesquisa de 5 perguntas para a ferramenta de gestão para MEI, pequeno
+empresário e autônomo, divulgada por link com UTM (ex.:
+`/pesquisa-mei?utm_source=whatsapp&utm_campaign=pesquisa_mei&utm_content=ginga`).
+Fica com `noindex` e fora do `sitemap.xml`.
+
+O `js/pesquisa-mei.js` valida, manda as respostas em JSON com a origem da
+visita e mostra o agradecimento. O `api/pesquisa.php` segue o desenho do
+contato: grava em `storage/leads/` com `"source": "survey_mei"`, responde e só
+depois manda ao Admin pelo contrato do contato (`source: contact`,
+`need: nao_sei`), com o resumo "Pesquisa MEI pelo site: …" e todas as respostas
+nas observações. As opções ficam em `pesquisa-mei.html` e nas constantes
+`SURVEY_*` de `api/pesquisa.php`, e **precisam mudar juntas**.
 
 ### Páginas de oferta de IA
 
