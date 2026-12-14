@@ -75,8 +75,14 @@
 
   <url>
     <loc>https://www.devbatista.com/blog/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.devbatista.com/blog/automacao-whatsapp-pequenas-empresas</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
