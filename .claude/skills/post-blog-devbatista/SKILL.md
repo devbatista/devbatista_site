@@ -71,6 +71,8 @@ O objetivo é escrever algo **mais útil e mais concreto** que o que já existe,
 
 No mesmo PR, em `.claude/blog/pauta.md`, mude o status do item para `em revisão (PR #n)` e preencha o slug.
 
+No mesmo PR, faça também a limpeza dos posts anteriores: para cada item da pauta com status `em revisão (PR #n)`, consulte o PR #n pela API REST (`gh api repos/devbatista/devbatista_site/pulls/<n>`). Se ele foi mergeado (`merged_at` preenchido), mude o status para `publicado`; se foi fechado sem merge, deixe como está e avise no corpo do PR. Cite essas mudanças no fim do corpo do PR, numa seção "Outras mudanças".
+
 ## 8. Pull Request
 
 - Branch: `blog/<slug>`. Um commit com mensagem `blog: <título do post>`.
