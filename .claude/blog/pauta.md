@@ -22,7 +22,7 @@ Status possíveis: `pendente`, `em revisão (PR #n)`, `publicado`, `descartado`.
 | 3 | Sistema sob medida ou software pronto: como decidir sem desperdiçar dinheiro | sistema sob medida ou software pronto | /sistemas-web-sob-medida | sistema-sob-medida-ou-software-pronto | publicado |
 | 4 | Integração entre sistemas: como acabar com o retrabalho e as planilhas paralelas | integração entre sistemas empresa | /integracoes-entre-plataformas | integracao-entre-sistemas | publicado |
 | 5 | Automação no WhatsApp para pequenas empresas: o que dá para automatizar (e o que não deve) | automação whatsapp pequenas empresas | /automacao-whatsapp | automacao-whatsapp-pequenas-empresas | publicado |
-| 6 | Quanto custa desenvolver um sistema sob medida: o que pesa no preço | quanto custa desenvolver um sistema | /sistemas-web-sob-medida | | pendente |
+| 6 | Quanto custa desenvolver um sistema sob medida: o que pesa no preço | quanto custa desenvolver um sistema | /sistemas-web-sob-medida | quanto-custa-desenvolver-sistema | em revisão (PR #27) |
 
 ## Posts semanais (a partir do segundo mês)
 

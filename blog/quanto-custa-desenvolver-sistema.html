@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quanto custa desenvolver um sistema sob medida | DevBatista</title>
+  <meta name="description" content="O que pesa no preço de um sistema sob medida, os custos que aparecem depois da entrega e um checklist para pedir e comparar orçamentos.">
+  <meta name="author" content="Rafael Batista">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <link rel="canonical" href="https://www.devbatista.com/blog/quanto-custa-desenvolver-sistema">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/style.css?v=5">
+  <link rel="stylesheet" href="/css/legal.css?v=1">
+  <link rel="stylesheet" href="/css/lead-quiz.css?v=1">
+  <!-- Ajustes só deste post (tabelas, lista numerada, breadcrumb). Reaproveita o layout de leitura de legal.css. -->
+  <style>
+    .post-breadcrumb { font-size: var(--fs-sm); color: var(--slate-500); margin-bottom: 1rem; }
+    .post-breadcrumb a { color: var(--slate-400); text-decoration: none; }
+    .post-breadcrumb a:hover { color: var(--cyan-400); }
+    .legal-hero .legal-updated a { color: var(--slate-400); }
+    .legal-body ol.post-steps { margin: 1rem 0 0; padding-left: 1.5rem; display: grid; gap: 0.7rem; }
+    .legal-body ol.post-steps li { padding-left: 0.25rem; }
+    .legal-body ol.post-steps li::before { content: none; }
+    .legal-body ol.post-steps li::marker { color: var(--cyan-400); font-weight: 700; }
+    .legal-body .table-scroll { margin-top: 1.25rem; }
+    .post-table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: var(--fs-sm); line-height: 1.6; }
+    .post-table caption { text-align: left; color: var(--slate-500); font-size: var(--fs-xs); margin-bottom: 0.5rem; }
+    .post-table th, .post-table td { padding: 0.75rem; border-bottom: 1px solid rgba(30, 41, 59, 0.8); text-align: left; vertical-align: top; color: var(--slate-400); }
+    .post-table thead th { color: var(--white); font-weight: 600; }
+    .post-table tbody th { color: var(--slate-300); font-weight: 600; }
+  </style>
+
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0b1120">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Quanto custa desenvolver um sistema sob medida: o que pesa no preço">
+  <meta property="og:description" content="O que pesa no preço de um sistema sob medida, os custos que aparecem depois da entrega e um checklist para pedir e comparar orçamentos.">
+  <meta property="og:image" content="https://www.devbatista.com/images/og-cover.jpg">
+  <meta property="og:image:alt" content="DevBatista - Consultoria e Soluções em Tecnologia">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:url" content="https://www.devbatista.com/blog/quanto-custa-desenvolver-sistema">
+  <meta property="og:site_name" content="DevBatista">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:modified_time" content="2026-12-21">
+  <meta property="article:author" content="https://www.devbatista.com/sobre">
+  <meta property="article:section" content="Sistemas web sob medida">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quanto custa desenvolver um sistema sob medida: o que pesa no preço">
+  <meta name="twitter:description" content="O que pesa no preço de um sistema sob medida, os custos que aparecem depois da entrega e um checklist para pedir e comparar orçamentos.">
+  <meta name="twitter:image" content="https://www.devbatista.com/images/og-cover.jpg">
+  <meta name="twitter:site" content="@devbatista">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://www.devbatista.com/blog/quanto-custa-desenvolver-sistema#artigo",
+  "headline": "Quanto custa desenvolver um sistema sob medida: o que pesa no preço",
+  "description": "O que pesa no preço de um sistema sob medida, os custos que aparecem depois da entrega e um checklist para pedir e comparar orçamentos.",
+  "image": "https://www.devbatista.com/images/og-cover.jpg",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.devbatista.com/blog/quanto-custa-desenvolver-sistema"
+  },
+  "url": "https://www.devbatista.com/blog/quanto-custa-desenvolver-sistema",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.devbatista.com/sobre#rafael-batista",
+    "name": "Rafael Batista",
+    "url": "https://www.devbatista.com/sobre"
+  },
+  "publisher": {
+    "@id": "https://www.devbatista.com/#organizacao"
+  },
+  "isPartOf": {
+    "@id": "https://www.devbatista.com/blog/#blog"
+  },
+  "about": [
+    "Desenvolvimento de software sob medida",
+    "Orçamento de software",
+    "Manutenção de sistemas"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://www.devbatista.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://www.devbatista.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Quanto custa desenvolver um sistema sob medida",
+      "item": "https://www.devbatista.com/blog/quanto-custa-desenvolver-sistema"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Dá para saber o preço de um sistema sem uma conversa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Só a ordem de grandeza. O preço depende das regras de negócio, das integrações e dos dados a migrar, e isso só aparece quando alguém entende o processo. Desconfie de número fechado dado antes disso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que os orçamentos variam tanto entre fornecedores?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque cada um entendeu um escopo diferente, embutiu uma margem de risco diferente e incluiu (ou não) migração, garantia e manutenção. Compare item por item antes de comparar o total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Preço fechado é mais seguro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para escopo pequeno e bem definido, sim. Quando o escopo ainda vai mudar, o preço fechado costuma vir com margem de segurança e cobrança a cada alteração. Etapas curtas com teto de valor costumam funcionar melhor nesses casos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto custa manter um sistema depois de pronto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende do uso, das integrações e de quanto o sistema vai evoluir. Peça a proposta de manutenção junto com a de desenvolvimento e some hospedagem, serviços de terceiros e evolução por pelo menos três anos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como pagar menos sem comprometer o resultado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Diminua o tamanho da primeira etapa. Uma versão enxuta, que resolve o processo que mais dói e se conecta aos sistemas que já funcionam, custa menos e tem mais chance de dar certo do que o sistema completo de uma vez."
+      }
+    }
+  ]
+}
+  </script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1437257638248418');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  <noscript><img height="1" width="1" style="display:none" alt=""
+  src="https://www.facebook.com/tr?id=1437257638248418&amp;ev=PageView&amp;noscript=1"></noscript>
+
+  <!-- Navegação -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo" aria-label="DevBatista - página inicial">
+          <img src="/images/logo.png" alt="DevBatista" width="150" height="36">
+        </a>
+        <div class="nav-links">
+          <a href="/" class="nav-link">Início</a>
+          <a href="/solucoes" class="nav-link">Soluções</a>
+          <a href="/tech-partner" class="nav-link">Tech Partner</a>
+          <a href="/para-agencias" class="nav-link">Para Agências</a>
+          <a href="/produtos" class="nav-link">Produtos</a>
+          <a href="/projetos" class="nav-link">Projetos</a>
+          <a href="/sobre" class="nav-link">Sobre</a>
+          <a href="/contato" class="nav-link">Contato</a>
+        </div>
+        <a data-lead-modal="blog-quanto-custa-desenvolver-sistema" href="https://wa.me/5511991308008?text=Ol%C3%A1%21%20Encontrei%20a%20DevBatista%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20de%20tecnologia%20para%20minha%20empresa." class="nav-cta" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.470 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.26-8.24"/></svg>
+          Falar com especialista
+        </a>
+        <button class="nav-mobile-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="nav-mobile-menu" id="mobile-menu">
+        <a href="/" class="nav-mobile-link">Início</a>
+        <a href="/solucoes" class="nav-mobile-link">Soluções</a>
+        <a href="/tech-partner" class="nav-mobile-link">Tech Partner</a>
+        <a href="/para-agencias" class="nav-mobile-link">Para Agências</a>
+        <a href="/produtos" class="nav-mobile-link">Produtos</a>
+        <a href="/projetos" class="nav-mobile-link">Projetos</a>
+        <a href="/sobre" class="nav-mobile-link">Sobre</a>
+        <a href="/contato" class="nav-mobile-link">Contato</a>
+        <a data-lead-modal="blog-quanto-custa-desenvolver-sistema" href="https://wa.me/5511991308008?text=Ol%C3%A1%21%20Encontrei%20a%20DevBatista%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20de%20tecnologia%20para%20minha%20empresa." class="nav-mobile-cta" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.470 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.26-8.24"/></svg>
+          Falar com um especialista
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="legal-page" id="conteudo">
+    <article>
+      <section class="legal-hero">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <div class="container">
+          <div class="legal-hero-inner">
+            <nav class="post-breadcrumb" aria-label="Você está em">
+              <a href="/">Início</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog</a>
+            </nav>
+            <p class="section-label">Sistemas web sob medida</p>
+            <h1 class="section-title">Quanto custa desenvolver um sistema sob medida: o que pesa no preço</h1>
+            <p class="legal-intro">O preço de um sistema sob medida é, quase sempre, horas de trabalho multiplicadas pelo valor da hora da equipe. O que muda de um orçamento para outro é a quantidade de horas, e ela depende de poucos fatores: quantas regras de negócio o sistema precisa seguir, quantos tipos de usuário ele atende, com quantos outros sistemas ele conversa, quantos dados antigos precisam ser migrados e o nível de segurança exigido. As faixas que circulam na internet vão de cerca de R$ 15 mil para um sistema simples a mais de R$ 300 mil para um sistema corporativo, mas nenhuma delas vem com metodologia.</p>
+            <p class="legal-intro">Mais útil que uma faixa é saber o que entra na conta, o que fica fora dela e como comparar duas propostas. Este artigo mostra como um orçamento é montado, os fatores que mais pesam, os custos que aparecem depois da entrega e um checklist para pedir e comparar orçamentos sem cair no mais barato que sai caro.</p>
+            <p class="legal-updated">Por <a href="/sobre">Rafael Batista</a> · Publicado em <time datetime="2026-12-21">21 de dezembro de 2026</time></p>
+
+            <nav class="legal-toc" aria-label="Índice do artigo">
+              <h2>Neste artigo</h2>
+              <ol>
+                <li><a href="#como-e-montado">Como um orçamento é montado</a></li>
+                <li><a href="#fatores">O que mais pesa no preço</a></li>
+                <li><a href="#faixas">As faixas da internet (e por que desconfiar)</a></li>
+                <li><a href="#depois-da-entrega">O que fica fora do orçamento</a></li>
+                <li><a href="#projeto-menor">Projeto menor custa menos e dá mais certo</a></li>
+                <li><a href="#comparar">Como comparar dois orçamentos</a></li>
+                <li><a href="#pedir">Como pedir um orçamento que dá para comparar</a></li>
+                <li><a href="#faq">Perguntas frequentes</a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="legal-body">
+          <section>
+            <h2 id="como-e-montado">Como um orçamento é montado</h2>
+            <p>Por trás de qualquer número fechado existe uma estimativa de horas: quanto tempo leva para desenhar as telas, programar cada funcionalidade, integrar com outros sistemas, testar e colocar no ar. Essa estimativa vezes o valor-hora da equipe dá o preço. O que muda é quem assume o risco de a estimativa estar errada, e isso depende do modelo de contratação.</p>
+            <div class="table-scroll">
+              <table class="post-table">
+                <caption>Os três modelos de contratação mais comuns para desenvolvimento de sistemas</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Modelo</th>
+                    <th scope="col">Como funciona</th>
+                    <th scope="col">Bom quando</th>
+                    <th scope="col">Cuidado com</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Preço fechado</th>
+                    <td>Um valor para um escopo descrito no contrato</td>
+                    <td>O escopo é pequeno e está bem definido</td>
+                    <td>Margem de segurança embutida no preço e cobrança extra a cada mudança</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Por hora ou por etapa</th>
+                    <td>Paga-se o tempo efetivamente gasto, em ciclos curtos com entregas</td>
+                    <td>O escopo ainda vai se ajustar com o uso</td>
+                    <td>Precisa de acompanhamento e de um teto por etapa</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Equipe ou parceria mensal</th>
+                    <td>Um valor mensal por uma capacidade de trabalho contínua</td>
+                    <td>O sistema vai evoluir sempre, depois da primeira versão</td>
+                    <td>Definir prioridades e o que é entregue a cada mês</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Preço fechado parece mais seguro, mas só é seguro para quem sabe exatamente o que quer. Se o escopo vai mudar (e quase sempre muda quando a equipe começa a usar), o “fechado” vira uma sequência de aditivos.</p>
+          </section>
+
+          <section>
+            <h2 id="fatores">O que mais pesa no preço</h2>
+            <p>Dois sistemas com “cadastro, login e relatórios” podem ter custos muito diferentes. O número de telas engana; o que pesa é o que acontece por trás delas.</p>
+
+            <h3>Regras de negócio</h3>
+            <p>“Calcular o preço do pedido” pode ser uma multiplicação ou uma tabela com desconto por cliente, região, volume e forma de pagamento. Cada exceção que a equipe resolve de cabeça hoje vira código, teste e manutenção. É o fator que mais costuma ser subestimado no primeiro orçamento.</p>
+
+            <h3>Tipos de usuário e permissões</h3>
+            <p>Um sistema usado só pela equipe interna é mais simples que um em que clientes, parceiros e equipe entram, cada um vendo só o que pode ver. Cada perfil novo multiplica telas, regras de acesso e casos de teste.</p>
+
+            <h3>Integrações</h3>
+            <p>Conversar com ERP, e-commerce, gateway de pagamento, nota fiscal ou WhatsApp tem custo em dois momentos: para construir e para manter, porque o outro lado muda. Uma integração com API (a porta que um sistema oferece para outro trocar dados com ele) bem documentada é bem mais barata que uma com sistema antigo sem API. Falamos disso em detalhe no artigo sobre <a href="/blog/integracao-entre-sistemas">integração entre sistemas</a>.</p>
+
+            <h3>Dados que já existem</h3>
+            <p>Migrar dez anos de planilhas, com nomes digitados de jeitos diferentes e campos usados para outra coisa, é um projeto dentro do projeto. Vale perguntar se é preciso trazer tudo ou só o histórico que alguém realmente consulta.</p>
+
+            <h3>Segurança, LGPD e disponibilidade</h3>
+            <p>Sistema que guarda dados pessoais de clientes precisa de controle de acesso, registro de quem fez o quê e cópias de segurança testadas. Sistema que não pode parar no horário comercial precisa de monitoramento. Nada disso aparece na tela, e tudo isso tem custo.</p>
+
+            <h3>Onde ele vai rodar</h3>
+            <p>Um sistema web que funciona bem no navegador do celular atende a maioria das operações. App nativo publicado nas lojas da Apple e do Google é outro orçamento, com outra manutenção. Peça para separar as duas coisas.</p>
+
+            <h3>Tempo da sua equipe</h3>
+            <p>Alguém da empresa precisa explicar o processo, responder dúvidas e testar. Quando essa pessoa some, o projeto atrasa e o custo sobe. Esse tempo não aparece na proposta, mas entra na conta.</p>
+            <!-- TODO RAFAEL: exemplo real (sem identificar o cliente) de uma regra de negócio que parecia simples na primeira conversa e mudou o tamanho do projeto, e como você descobriu isso antes ou durante o desenvolvimento. -->
+          </section>
+
+          <section>
+            <h2 id="faixas">As faixas da internet (e por que desconfiar)</h2>
+            <p>Quem pesquisa “quanto custa desenvolver um sistema” encontra faixas publicadas por empresas do setor. Dois exemplos:</p>
+            <ul>
+              <li>Um artigo da Comunidade Sebrae PR (espaço colaborativo, escrito por um profissional do setor) fala em R$ 15 a 40 mil para um sistema simples, R$ 40 a 100 mil para uma plataforma web com vários módulos e R$ 150 a 300 mil ou mais para software corporativo, como “estimativas médias praticadas por software houses brasileiras em 2025”.</li>
+              <li>A software house UDS publica R$ 30 a 80 mil para um MVP ou sistema simples, R$ 80 a 250 mil para um sistema médio e acima de R$ 250 mil para um complexo, como “referência de mercado”.</li>
+            </ul>
+            <p>Nenhuma das duas informa amostra ou método, e o próprio blog da UDS já publicou, em 2023, outra tabela baseada em número de telas, com valores diferentes. Use essas faixas para ter uma ordem de grandeza, nunca para julgar uma proposta. O que define se um orçamento é justo é o detalhamento dele, não a distância para a média.</p>
+          </section>
+
+          <section>
+            <h2 id="depois-da-entrega">O que fica fora do orçamento do desenvolvimento</h2>
+            <p>O orçamento do projeto costuma cobrir até a entrega. O sistema, porém, continua custando enquanto existir. Antes de decidir, coloque estas linhas na conta:</p>
+            <ul>
+              <li><strong>Hospedagem, domínio, cópias de segurança e monitoramento.</strong> Mensal, cresce com o uso.</li>
+              <li><strong>Serviços de terceiros cobrados por uso.</strong> Envio de e-mail e SMS, mensagens pela <a href="/blog/api-oficial-whatsapp">API oficial do WhatsApp</a>, emissão de nota fiscal, mapas, inteligência artificial, taxas do meio de pagamento.</li>
+              <li><strong>Manutenção.</strong> Atualizações de segurança, ajustes quando um sistema integrado muda e correções que só aparecem com uso real.</li>
+              <li><strong>Evolução.</strong> As melhorias que a equipe vai pedir depois de usar.</li>
+            </ul>
+            <p>A última linha costuma ser a maior. Um estudo de Davidsen e Krogstie (2010), citado em material de engenharia de software da UFMG, dividiu o esforço de manutenção assim: 57% para adicionar ou modificar funcionalidades, 24% para corrigir defeitos e 19% para adaptar o sistema a mudanças no ambiente. Ou seja, a maior parte do que se gasta depois da entrega não é conserto, é o sistema acompanhando a empresa.</p>
+            <p>Quanto isso representa por ano varia muito. A UDS, por exemplo, estima de 15% a 25% do valor do desenvolvimento por ano, também sem citar método. Mais seguro que um percentual é pedir ao fornecedor uma proposta de manutenção junto com a de desenvolvimento, e somar as duas por três a cinco anos, como mostramos no artigo <a href="/blog/sistema-sob-medida-ou-software-pronto">sistema sob medida ou software pronto</a>.</p>
+          </section>
+
+          <section>
+            <h2 id="projeto-menor">Projeto menor custa menos e dá mais certo</h2>
+            <p>O jeito mais eficaz de baixar o preço não é negociar a hora, é diminuir o tamanho de cada etapa. E isso também reduz o risco.</p>
+            <p>O Standish Group acompanha há décadas o resultado de projetos de software. No CHAOS Report de 2015, que analisou projetos de 2011 a 2015, só 29% terminaram no prazo, no orçamento e com resultado satisfatório. Separando por tamanho, a diferença é grande: 61% dos projetos pequenos tiveram sucesso, contra 12% dos médios e 6% dos muito grandes.</p>
+            <div class="table-scroll">
+              <table class="post-table">
+                <caption>Resultado dos projetos de software por tamanho, CHAOS Report 2015 (Standish Group), projetos de 2011 a 2015</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tamanho</th>
+                    <th scope="col">Sucesso</th>
+                    <th scope="col">Com problemas (prazo, custo ou resultado)</th>
+                    <th scope="col">Fracasso</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Pequeno</th><td>61%</td><td>32%</td><td>7%</td></tr>
+                  <tr><th scope="row">Moderado</th><td>24%</td><td>64%</td><td>12%</td></tr>
+                  <tr><th scope="row">Médio</th><td>12%</td><td>62%</td><td>26%</td></tr>
+                  <tr><th scope="row">Grande</th><td>11%</td><td>59%</td><td>30%</td></tr>
+                  <tr><th scope="row">Muito grande</th><td>6%</td><td>51%</td><td>43%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>São dados de outro mercado e de outro porte de empresa, mas a lição vale para qualquer orçamento: em vez de contratar o sistema inteiro de uma vez, contrate uma primeira versão enxuta (o chamado MVP) que resolva o processo que mais dói, coloque em uso e decida a próxima etapa com base no que a equipe aprendeu usando.</p>
+            <p>Na prática, isso significa separar a lista de desejos em três grupos: o que a operação não funciona sem, o que ajuda e o que é bom ter. A primeira versão leva só o primeiro grupo, ligada aos sistemas que a empresa já usa.</p>
+            <!-- TODO RAFAEL: exemplo real de um projeto que você dividiu em etapas: o que entrou na primeira versão, o que ficou para depois e o que mudou na lista depois que a equipe começou a usar. Só fatos e números que você tenha. -->
+          </section>
+
+          <section>
+            <h2 id="comparar">Como comparar dois orçamentos</h2>
+            <p>Propostas com valores muito diferentes quase sempre descrevem coisas diferentes. Antes de olhar o total, confira se as duas respondem às mesmas perguntas:</p>
+            <ol class="post-steps">
+              <li><strong>O escopo está escrito em funcionalidades?</strong> “Sistema de gestão” não é escopo. “Cadastro de pedidos com cálculo de frete por região” é.</li>
+              <li><strong>O que está explicitamente fora?</strong> Migração de dados, app nativo, integrações, treinamento. O que não está escrito vai virar discussão.</li>
+              <li><strong>Como mudanças são tratadas?</strong> Quem aprova, como são estimadas e cobradas.</li>
+              <li><strong>Os pagamentos estão ligados a entregas que você consegue testar?</strong> Melhor que parcelas por data.</li>
+              <li><strong>Existe garantia?</strong> Por quanto tempo defeitos são corrigidos sem custo e em quanto tempo.</li>
+              <li><strong>De quem é o código?</strong> Propriedade por escrito, repositório e hospedagem em nome da empresa.</li>
+              <li><strong>Quanto custa manter depois?</strong> Hospedagem, serviços de terceiros e manutenção, com valores.</li>
+              <li><strong>Quem vai trabalhar no projeto?</strong> E quem você aciona quando algo parar.</li>
+            </ol>
+            <p>Um orçamento mais baixo que deixa de fora a migração, a garantia e a manutenção não é mais barato: só empurra o custo para depois da assinatura.</p>
+            <!-- TODO RAFAEL: um erro comum que você já viu ao comparar propostas (por exemplo, escolher pelo menor valor e descobrir depois o que não estava incluído), sem identificar empresas. -->
+          </section>
+
+          <section>
+            <h2 id="pedir">Como pedir um orçamento que dá para comparar</h2>
+            <p>Quanto melhor o pedido, mais próximas ficam as propostas, e menor a margem de segurança que cada fornecedor embute. Leve para a conversa:</p>
+            <ul>
+              <li>O processo como ele é hoje, incluindo as planilhas e os atalhos.</li>
+              <li>Quem vai usar: perfis, quantas pessoas, se clientes ou parceiros também entram.</li>
+              <li>Com quais sistemas ele precisa conversar e se eles têm API.</li>
+              <li>Quais dados precisam vir do sistema antigo.</li>
+              <li>O que é indispensável na primeira versão.</li>
+              <li>O prazo real e o motivo dele.</li>
+              <li>A faixa de investimento que a empresa considera. Dizer o orçamento disponível não é desvantagem: ajuda o fornecedor a propor o que cabe nele, em vez de chutar.</li>
+            </ul>
+            <p>Se ainda não está claro se o caminho é um sistema próprio, comece por essa decisão. Muitas vezes integrar o que a empresa já usa resolve a dor por uma fração do custo.</p>
+          </section>
+
+          <section>
+            <h2 id="faq">Perguntas frequentes</h2>
+
+            <h3>Dá para saber o preço de um sistema sem uma conversa?</h3>
+            <p>Só a ordem de grandeza. O preço depende das regras de negócio, das integrações e dos dados a migrar, e isso só aparece quando alguém entende o processo. Desconfie de número fechado dado antes disso.</p>
+
+            <h3>Por que os orçamentos variam tanto entre fornecedores?</h3>
+            <p>Porque cada um entendeu um escopo diferente, embutiu uma margem de risco diferente e incluiu (ou não) migração, garantia e manutenção. Compare item por item antes de comparar o total.</p>
+
+            <h3>Preço fechado é mais seguro?</h3>
+            <p>Para escopo pequeno e bem definido, sim. Quando o escopo ainda vai mudar, o preço fechado costuma vir com margem de segurança e cobrança a cada alteração. Etapas curtas com teto de valor costumam funcionar melhor nesses casos.</p>
+
+            <h3>Quanto custa manter um sistema depois de pronto?</h3>
+            <p>Depende do uso, das integrações e de quanto o sistema vai evoluir. Peça a proposta de manutenção junto com a de desenvolvimento e some hospedagem, serviços de terceiros e evolução por pelo menos três anos.</p>
+
+            <h3>Como pagar menos sem comprometer o resultado?</h3>
+            <p>Diminua o tamanho da primeira etapa. Uma versão enxuta, que resolve o processo que mais dói e se conecta aos sistemas que já funcionam, custa menos e tem mais chance de dar certo do que o sistema completo de uma vez.</p>
+          </section>
+
+          <section>
+            <h2 id="proximo-passo">Por onde começar na sua empresa</h2>
+            <p>Escolha o processo que mais gera retrabalho, liste o que é indispensável nele e peça orçamentos para essa primeira etapa, com manutenção incluída na conversa. Se a dúvida ainda é entre comprar e construir, leia antes o artigo sobre <a href="/blog/sistema-sob-medida-ou-software-pronto">sistema sob medida ou software pronto</a>.</p>
+            <p>A DevBatista desenvolve <a href="/sistemas-web-sob-medida">sistemas web sob medida</a> por etapas, integrados ao que a empresa já usa, e cuida deles depois da entrega como parceiro de tecnologia dentro do <a href="/tech-partner">Tech Partner</a>.</p>
+          </section>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container relative">
+          <div class="cta-final">
+            <h2>Quer entender o que pesaria no preço do seu sistema?</h2>
+            <p>
+              Faça o Diagnóstico Tecnológico: leva cerca de 2 minutos e ajuda a entender o seu cenário
+              e o caminho mais adequado, mesmo que ele não passe por um projeto agora.
+            </p>
+            <div class="cta-final-actions">
+              <a data-lead-modal="blog-quanto-custa-desenvolver-sistema" href="https://wa.me/5511991308008?text=Ol%C3%A1%21%20Li%20o%20artigo%20sobre%20quanto%20custa%20desenvolver%20um%20sistema%20e%20gostaria%20de%20conversar%20sobre%20a%20minha%20empresa." class="btn-wa btn-lg" target="_blank" rel="noopener noreferrer">Fazer o diagnóstico</a>
+              <a href="/sistemas-web-sob-medida" class="btn-secondary btn-lg">Conhecer sistemas sob medida</a>
+            </div>
+            <p class="cta-final-note">Sem compromisso e sem proposta automática.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid footer-grid-4">
+        <div>
+          <a href="/" class="u-inline-block-mb-5" aria-label="DevBatista - página inicial">
+            <img src="/images/logo.png" alt="DevBatista" class="u-footer-logo" width="150" height="32">
+          </a>
+          <p class="u-footer-desc">
+            Consultoria e soluções em tecnologia para empresas. Atuamos em projetos pontuais
+            e como parceiro tecnológico contínuo em consultoria, desenvolvimento de software,
+            automação, integrações e inteligência artificial.
+          </p>
+          <div class="footer-social">
+            <a href="https://github.com/devbatista" target="_blank" rel="noopener noreferrer" aria-label="GitHub da DevBatista"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+            <a href="https://linkedin.com/company/devbatista" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da DevBatista"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://instagram.com/_devbatista" target="_blank" rel="noopener noreferrer" aria-label="Instagram da DevBatista"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+            <a href="mailto:rafael@devbatista.com" aria-label="Enviar e-mail para a DevBatista"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Soluções</h2>
+          <a href="/automacao-whatsapp" class="footer-link">Atendimento com IA no WhatsApp</a>
+          <a href="/automacao-de-tarefas-com-ia" class="footer-link">Automação de tarefas com IA</a>
+          <a href="/servidores-mcp" class="footer-link">Servidores MCP para IA</a>
+          <a href="/sistemas-web-sob-medida" class="footer-link">Sistemas web sob medida</a>
+          <a href="/integracoes-entre-plataformas" class="footer-link">Integrações entre plataformas</a>
+          <a href="/solucoes#consultoria" class="footer-link">Consultoria de TI</a>
+          <a href="/solucoes#software" class="footer-link">Desenvolvimento de Software</a>
+          <a href="/solucoes#aplicativos" class="footer-link">Aplicativos</a>
+          <a href="/solucoes#sites" class="footer-link">Sites e Landing Pages</a>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Modelos</h2>
+          <a href="/tech-partner" class="footer-link">Tech Partner</a>
+          <a href="/tech-partner#cto" class="footer-link">CTO as a Service</a>
+          <a href="/tech-partner#automacao-gerenciada" class="footer-link">Automação e IA Gerenciada</a>
+          <a href="/para-agencias" class="footer-link">Para Agências</a>
+          <a href="/projetos" class="footer-link">Projetos pontuais</a>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Empresa</h2>
+          <a href="/" class="footer-link">Início</a>
+          <a href="/sobre" class="footer-link">Sobre</a>
+          <a href="/produtos" class="footer-link">Produtos e Cases</a>
+          <a href="/projetos" class="footer-link">Projetos</a>
+          <a href="/faq" class="footer-link">Perguntas frequentes</a>
+          <a href="/contato" class="footer-link">Contato</a>
+          <a href="/sua-empresa-esta-perdendo-dinheiro-com-a-ti-sem-perceber" class="footer-link">E-book gratuito</a>
+          <a href="/politica-de-privacidade" class="footer-link">Política de Privacidade</a>
+          <a href="/termos-de-uso" class="footer-link">Termos de Uso</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 DevBatista. Todos os direitos reservados. CNPJ: 61.408.507/0001-73</p>
+        <p class="u-letter-spacing-015">&lt; built with code /&gt;</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5511991308008?text=Ol%C3%A1%21%20Encontrei%20a%20DevBatista%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20de%20tecnologia%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer"
+     aria-label="Falar com a DevBatista no WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.470 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.26-8.24"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="/js/main.js?v=5" defer></script>
+  <script src="/js/lead-quiz.js?v=1" defer></script>
+  <script src="/js/visitas.js?v=3" defer></script>
+</body>
+</html>
