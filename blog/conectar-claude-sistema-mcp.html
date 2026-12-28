@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como conectar o Claude ao sistema da empresa | DevBatista</title>
+  <meta name="description" content="Passo a passo para conectar o Claude aos sistemas da empresa com MCP: conector pronto, servidor próprio, login, permissões e erros comuns.">
+  <meta name="author" content="Rafael Batista">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <link rel="canonical" href="https://www.devbatista.com/blog/conectar-claude-sistema-mcp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/style.css?v=5">
+  <link rel="stylesheet" href="/css/legal.css?v=1">
+  <link rel="stylesheet" href="/css/lead-quiz.css?v=1">
+  <!-- Ajustes só deste post (tabelas, lista numerada, bloco de código, breadcrumb). Reaproveita o layout de leitura de legal.css. -->
+  <style>
+    .post-breadcrumb { font-size: var(--fs-sm); color: var(--slate-500); margin-bottom: 1rem; }
+    .post-breadcrumb a { color: var(--slate-400); text-decoration: none; }
+    .post-breadcrumb a:hover { color: var(--cyan-400); }
+    .legal-hero .legal-updated a { color: var(--slate-400); }
+    .legal-body ol.post-steps { margin: 1rem 0 0; padding-left: 1.5rem; display: grid; gap: 0.7rem; }
+    .legal-body ol.post-steps li { padding-left: 0.25rem; }
+    .legal-body ol.post-steps li::before { content: none; }
+    .legal-body ol.post-steps li::marker { color: var(--cyan-400); font-weight: 700; }
+    .legal-body .table-scroll { margin-top: 1.25rem; }
+    .post-table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: var(--fs-sm); line-height: 1.6; }
+    .post-table caption { text-align: left; color: var(--slate-500); font-size: var(--fs-xs); margin-bottom: 0.5rem; }
+    .post-table th, .post-table td { padding: 0.75rem; border-bottom: 1px solid rgba(30, 41, 59, 0.8); text-align: left; vertical-align: top; color: var(--slate-400); }
+    .post-table thead th { color: var(--white); font-weight: 600; }
+    .post-table tbody th { color: var(--slate-300); font-weight: 600; }
+    .legal-body pre.post-code { margin: 1.25rem 0 0; padding: 1rem 1.25rem; overflow-x: auto; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(30, 41, 59, 0.8); border-radius: 0.5rem; font-size: var(--fs-xs); line-height: 1.6; color: var(--slate-300); }
+    .legal-body pre.post-code code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+  </style>
+
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0b1120">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Como conectar o Claude ao sistema da sua empresa com MCP: passo a passo">
+  <meta property="og:description" content="Passo a passo para conectar o Claude aos sistemas da empresa com MCP: conector pronto, servidor próprio, login, permissões e erros comuns.">
+  <meta property="og:image" content="https://www.devbatista.com/images/og-cover.jpg">
+  <meta property="og:image:alt" content="DevBatista - Consultoria e Soluções em Tecnologia">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:url" content="https://www.devbatista.com/blog/conectar-claude-sistema-mcp">
+  <meta property="og:site_name" content="DevBatista">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:modified_time" content="2026-12-28">
+  <meta property="article:author" content="https://www.devbatista.com/sobre">
+  <meta property="article:section" content="Servidores MCP e agentes de IA">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Como conectar o Claude ao sistema da sua empresa com MCP: passo a passo">
+  <meta name="twitter:description" content="Passo a passo para conectar o Claude aos sistemas da empresa com MCP: conector pronto, servidor próprio, login, permissões e erros comuns.">
+  <meta name="twitter:image" content="https://www.devbatista.com/images/og-cover.jpg">
+  <meta name="twitter:site" content="@devbatista">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://www.devbatista.com/blog/conectar-claude-sistema-mcp#artigo",
+  "headline": "Como conectar o Claude ao sistema da sua empresa com MCP: passo a passo",
+  "description": "Passo a passo para conectar o Claude aos sistemas da empresa com MCP: conector pronto, servidor próprio, login, permissões e erros comuns.",
+  "image": "https://www.devbatista.com/images/og-cover.jpg",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.devbatista.com/blog/conectar-claude-sistema-mcp"
+  },
+  "url": "https://www.devbatista.com/blog/conectar-claude-sistema-mcp",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.devbatista.com/sobre#rafael-batista",
+    "name": "Rafael Batista",
+    "url": "https://www.devbatista.com/sobre"
+  },
+  "publisher": {
+    "@id": "https://www.devbatista.com/#organizacao"
+  },
+  "isPartOf": {
+    "@id": "https://www.devbatista.com/blog/#blog"
+  },
+  "about": [
+    "Model Context Protocol",
+    "Claude",
+    "Conectores de IA"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://www.devbatista.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://www.devbatista.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Como conectar o Claude ao sistema da sua empresa com MCP",
+      "item": "https://www.devbatista.com/blog/conectar-claude-sistema-mcp"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Dá para conectar o Claude no plano gratuito?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Conectores personalizados estão disponíveis em todos os planos, mas o plano gratuito permite apenas um. Em empresa, os planos Team e Enterprise dão controle central de quem adiciona e quem usa cada conector."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Preciso de programador para conectar o Claude ao meu sistema?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para ativar um conector pronto do fornecedor, não. Para construir um servidor MCP próprio, sim: é desenvolvimento de software, com atenção especial a login, permissões e registro das chamadas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Meu sistema roda só na rede interna. Dá para conectar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dá, com ajustes. O Claude acessa conectores a partir da nuvem da Anthropic, então é preciso liberar as faixas de IP da Anthropic no firewall, usar o túnel disponível no plano Enterprise ou, se os dados estão num computador específico, usar uma extensão local do Claude Desktop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O mesmo servidor funciona no ChatGPT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, esse é o objetivo do padrão MCP. Ainda assim, teste nos dois, porque cada assistente decide de um jeito quando chamar cada ferramenta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso mudar o tipo de login depois de adicionar o conector?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não diretamente. As configurações de autenticação não podem ser editadas: é preciso remover o conector, adicionar de novo e pedir para as pessoas refazerem o login. Por isso vale decidir o método de login antes de liberar para a equipe."
+      }
+    }
+  ]
+}
+  </script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1437257638248418');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  <noscript><img height="1" width="1" style="display:none" alt=""
+  src="https://www.facebook.com/tr?id=1437257638248418&amp;ev=PageView&amp;noscript=1"></noscript>
+
+  <!-- Navegação -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo" aria-label="DevBatista - página inicial">
+          <img src="/images/logo.png" alt="DevBatista" width="150" height="36">
+        </a>
+        <div class="nav-links">
+          <a href="/" class="nav-link">Início</a>
+          <a href="/solucoes" class="nav-link">Soluções</a>
+          <a href="/tech-partner" class="nav-link">Tech Partner</a>
+          <a href="/para-agencias" class="nav-link">Para Agências</a>
+          <a href="/produtos" class="nav-link">Produtos</a>
+          <a href="/projetos" class="nav-link">Projetos</a>
+          <a href="/sobre" class="nav-link">Sobre</a>
+          <a href="/contato" class="nav-link">Contato</a>
+        </div>
+        <a data-lead-modal="blog-conectar-claude-sistema-mcp" href="https://wa.me/5511991308008?text=Ol%C3%A1%21%20Encontrei%20a%20DevBatista%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20de%20tecnologia%20para%20minha%20empresa." class="nav-cta" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.470 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.26-8.24"/></svg>
+          Falar com especialista
+        </a>
+        <button class="nav-mobile-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="nav-mobile-menu" id="mobile-menu">
+        <a href="/" class="nav-mobile-link">Início</a>
+        <a href="/solucoes" class="nav-mobile-link">Soluções</a>
+        <a href="/tech-partner" class="nav-mobile-link">Tech Partner</a>
+        <a href="/para-agencias" class="nav-mobile-link">Para Agências</a>
+        <a href="/produtos" class="nav-mobile-link">Produtos</a>
+        <a href="/projetos" class="nav-mobile-link">Projetos</a>
+        <a href="/sobre" class="nav-mobile-link">Sobre</a>
+        <a href="/contato" class="nav-mobile-link">Contato</a>
+        <a data-lead-modal="blog-conectar-claude-sistema-mcp" href="https://wa.me/5511991308008?text=Ol%C3%A1%21%20Encontrei%20a%20DevBatista%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20de%20tecnologia%20para%20minha%20empresa." class="nav-mobile-cta" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.470 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.26-8.24"/></svg>
+          Falar com um especialista
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="legal-page" id="conteudo">
+    <article>
+      <section class="legal-hero">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <div class="container">
+          <div class="legal-hero-inner">
+            <nav class="post-breadcrumb" aria-label="Você está em">
+              <a href="/">Início</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog</a>
+            </nav>
+            <p class="section-label">Servidores MCP e agentes de IA</p>
+            <h1 class="section-title">Como conectar o Claude ao sistema da sua empresa com MCP: passo a passo</h1>
+            <p class="legal-intro">Para conectar o Claude ao sistema da sua empresa, você precisa de um servidor MCP: o programa que diz ao Claude o que ele pode consultar e fazer no sistema. Se o seu sistema já oferece um conector pronto, basta ativá-lo na página de conectores do Claude e fazer login. Se não oferece, alguém constrói um servidor MCP ligado à API ou ao banco de dados do sistema, publica esse servidor num endereço HTTPS acessível pela internet e o adiciona no Claude como conector personalizado.</p>
+            <p class="legal-intro">A parte de clicar leva minutos. O que decide se a conexão vai ser útil e segura é o que vem antes: quais ferramentas o Claude vai ter, como cada pessoa faz login e o que exige confirmação. Este passo a passo cobre os três caminhos possíveis, as decisões que precisam estar tomadas antes de cada clique e os erros que mais travam a conexão.</p>
+            <p class="legal-updated">Por <a href="/sobre">Rafael Batista</a> · Publicado em <time datetime="2026-12-28">28 de dezembro de 2026</time></p>
+
+            <nav class="legal-toc" aria-label="Índice do artigo">
+              <h2>Neste artigo</h2>
+              <ol>
+                <li><a href="#caminhos">Qual dos três caminhos é o seu</a></li>
+                <li><a href="#conector-pronto">Caminho 1: o sistema já tem conector</a></li>
+                <li><a href="#servidor-proprio">Caminho 2: servidor MCP próprio, passo a passo</a></li>
+                <li><a href="#extensao-local">Caminho 3: dados que ficam num computador</a></li>
+                <li><a href="#erros-comuns">Erros que mais travam a conexão</a></li>
+                <li><a href="#depois">Depois que conecta</a></li>
+                <li><a href="#faq">Perguntas frequentes</a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="legal-body">
+          <section>
+            <h2 id="caminhos">Qual dos três caminhos é o seu</h2>
+            <p>Antes de abrir qualquer configuração, descubra onde estão os dados que a equipe quer consultar. A resposta define o caminho.</p>
+            <div class="table-scroll">
+              <table class="post-table">
+                <caption>Os três jeitos de conectar o Claude a um sistema da empresa</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Situação</th>
+                    <th scope="col">Caminho</th>
+                    <th scope="col">Quem faz</th>
+                    <th scope="col">Precisa de programação?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">O fornecedor do sistema já oferece conector para o Claude</th>
+                    <td>Ativar o conector pronto</td>
+                    <td>Quem usa (ou o administrador da conta Claude da empresa)</td>
+                    <td>Não</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">O sistema tem API ou banco de dados, mas nenhum conector</th>
+                    <td>Construir um servidor MCP remoto e adicionar como conector personalizado</td>
+                    <td>Desenvolvedor ou parceiro de tecnologia</td>
+                    <td>Sim</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Os dados estão em arquivos ou num programa instalado num computador específico</th>
+                    <td>Extensão do Claude Desktop (servidor MCP local)</td>
+                    <td>Desenvolvedor, com aprovação do administrador</td>
+                    <td>Sim, para criar a extensão</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>A maioria das pequenas e médias empresas cai no caminho 2: o ERP ou o sistema sob medida tem uma API, mas ninguém construiu a ponte para a IA. Se o conceito de servidor MCP ainda é novo para você, vale ler antes <a href="/blog/o-que-e-servidor-mcp">o que é um servidor MCP</a>.</p>
+          </section>
+
+          <section>
+            <h2 id="conector-pronto">Caminho 1: o sistema já tem conector</h2>
+            <p>Vários softwares de gestão já publicam o próprio conector, como o ERP Omie. O roteiro costuma ser o mesmo em qualquer fornecedor:</p>
+            <ol class="post-steps">
+              <li>No Claude, abra a página de conectores (em <strong>Customize &gt; Connectors</strong>) e procure o sistema no diretório.</li>
+              <li>Clique para conectar e faça login com o usuário que você já tem no sistema. Leia a tela de autorização: ela mostra o que o Claude vai poder fazer.</li>
+              <li>Abra uma conversa, clique no <strong>+</strong>, entre em <strong>Conectores</strong> e confira se o conector está ligado.</li>
+              <li>Teste com uma pergunta simples, cuja resposta você já sabe.</li>
+            </ol>
+            <p>Antes de liberar para a equipe, descubra no material do fornecedor quais ações o conector executa sem pedir confirmação. No caso da Omie, inclusões, alterações e baixas rodam direto, enquanto pagamentos e operações com custo exigem aprovação dentro do próprio ERP. Saber isso muda quem deve ter acesso.</p>
+            <p>Se a empresa usa o plano Team ou Enterprise do Claude, é um proprietário da conta quem adiciona o conector para a organização. Depois, cada pessoa ainda faz o próprio login, e o Claude passa a enxergar só o que aquele usuário enxerga no sistema.</p>
+          </section>
+
+          <section>
+            <h2 id="servidor-proprio">Caminho 2: servidor MCP próprio, passo a passo</h2>
+            <p>Quando não existe conector pronto, ele precisa ser construído. São sete passos. Os três primeiros são decisões de negócio, e é neles que o projeto costuma dar certo ou errado.</p>
+
+            <h3>Passo 1: escolha as primeiras perguntas</h3>
+            <p>Liste de três a cinco perguntas que a equipe faz toda semana e que hoje exigem abrir telas, exportar relatório ou chamar alguém. “Quais pedidos estão atrasados?”, “Qual o saldo a receber deste cliente?”, “Quais ordens de serviço estão paradas há mais de cinco dias?”. Essas perguntas são o escopo da primeira versão.</p>
+
+            <h3>Passo 2: desenhe as ferramentas</h3>
+            <p>Cada pergunta vira uma ou mais ferramentas: uma função com nome, descrição e campos que o Claude preenche. A descrição é o que o Claude lê para decidir quando usar cada uma, então ela precisa dizer também quando <em>não</em> usar.</p>
+            <div class="table-scroll">
+              <table class="post-table">
+                <caption>Exemplo de desenho das ferramentas de uma primeira versão</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Ferramenta</th>
+                    <th scope="col">O que faz</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Confirmação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">buscar_cliente</th><td>Encontra o cliente por nome, CNPJ ou código</td><td>Leitura</td><td>Não</td></tr>
+                  <tr><th scope="row">listar_pedidos</th><td>Pedidos de um cliente, filtrando por situação e período</td><td>Leitura</td><td>Não</td></tr>
+                  <tr><th scope="row">contas_a_receber</th><td>Títulos em aberto e vencidos de um cliente</td><td>Leitura</td><td>Não</td></tr>
+                  <tr><th scope="row">registrar_anotacao</th><td>Grava uma observação no histórico do cliente</td><td>Escrita</td><td>Sim, sempre</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Comece só com leitura, ou com uma única escrita de baixo risco. Poucas ferramentas bem descritas funcionam melhor que dezenas de ferramentas genéricas, que confundem a IA na hora de escolher.</p>
+            <!-- TODO RAFAEL: exemplo real de como você desenhou as ferramentas num servidor MCP que construiu (pode ser o do próprio sistema de gestão da DevBatista): quantas ferramentas tinha a primeira versão, uma descrição que precisou ser reescrita porque a IA chamava a ferramenta errada, ou uma ferramenta que você decidiu não expor. -->
+
+            <h3>Passo 3: decida como cada pessoa faz login</h3>
+            <p>Esta é a decisão de segurança mais importante. O Claude aceita três formas de autenticação num conector personalizado:</p>
+            <ul>
+              <li><strong>OAuth (login por usuário).</strong> Cada pessoa entra com a própria conta do sistema, e o servidor aplica as permissões dela. É o recomendado para dados da empresa.</li>
+              <li><strong>Chave fixa (API key ou cabeçalho).</strong> Mais simples de montar, mas, num conector da organização, todo mundo que usa compartilha o acesso daquela chave. A própria documentação do Claude faz esse alerta.</li>
+              <li><strong>Sem login.</strong> Qualquer pessoa com o endereço do servidor consegue usar. Serve só para dados públicos ou para teste.</li>
+            </ul>
+            <p>Se a sua empresa usa um provedor de identidade corporativo, existe ainda a autorização gerenciada pela empresa: o administrador autoriza o conector uma vez e as pessoas herdam o acesso pelos grupos do provedor. Ela está disponível nos planos Team e Enterprise, começou com o Okta e, por enquanto, cobre uma lista de conectores de fornecedores. Para um servidor próprio, o caminho padrão continua sendo o OAuth.</p>
+
+            <h3>Passo 4: construa e publique o servidor</h3>
+            <p>O servidor é desenvolvimento de software comum, com os kits oficiais do protocolo (há versões em TypeScript, Python, Go, C# e outras linguagens). Três detalhes técnicos fazem diferença na hora de conectar:</p>
+            <ul>
+              <li><strong>Ele precisa estar acessível pela internet.</strong> O Claude se conecta ao servidor a partir da nuvem da Anthropic, não do computador de quem está usando, e isso vale para web, desktop e celular. O endereço precisa ser HTTPS na porta 443. Servidor só na rede interna não funciona, a menos que o firewall libere as faixas de IP publicadas pela Anthropic (no Enterprise, há também a opção de túnel).</li>
+              <li><strong>Use o transporte HTTP atual.</strong> A versão mais recente da especificação do MCP, de 28 de julho de 2026, marcou como descontinuado o transporte antigo HTTP+SSE e recomenda o Streamable HTTP. A mesma versão removeu as sessões do protocolo, então o servidor não deve depender de “lembrar” a conversa entre uma chamada e outra.</li>
+              <li><strong>Regra de acesso fica no servidor.</strong> O servidor consulta a API do sistema com as permissões do usuário que fez login e devolve só o necessário. “Não mostrar margem de lucro para o comercial” é uma regra no código, não uma instrução para a IA.</li>
+            </ul>
+            <p>Enquanto desenvolve, dá para testar rapidamente no Claude Code, a ferramenta de linha de comando do Claude, com um único comando:</p>
+            <pre class="post-code"><code>claude mcp add --transport http minha-empresa https://mcp.suaempresa.com.br/mcp</code></pre>
+            <p>Depois, o comando <code>/mcp</code> dentro do Claude Code mostra se a conexão e o login funcionaram.</p>
+
+            <h3>Passo 5: adicione o conector no Claude</h3>
+            <p>Conectores personalizados estão disponíveis em todos os planos do Claude. No plano gratuito, o limite é de um conector personalizado.</p>
+            <p><strong>Nos planos individuais (Pro, Max e similares):</strong></p>
+            <ol class="post-steps">
+              <li>Abra <strong>Customize &gt; Connectors</strong>, clique em <strong>+ Adicionar</strong> e escolha <strong>Adicionar conector personalizado</strong>.</li>
+              <li>Cole o endereço do servidor e clique em <strong>Continuar</strong>.</li>
+              <li>Confira o nome e o <strong>Método de login</strong>. Mantenha as opções que o Claude marcar como detectadas, a menos que o desenvolvedor tenha orientado diferente.</li>
+              <li>Clique em <strong>Adicionar</strong> e, se aparecer, em <strong>Conectar</strong> para fazer o login.</li>
+            </ol>
+            <p><strong>Nos planos Team e Enterprise:</strong> um proprietário da conta vai em <strong>Configurações da organização &gt; Conectores</strong>, clica em <strong>Adicionar</strong>, escolhe <strong>Personalizado</strong> e depois <strong>Web</strong>, e segue os mesmos passos. Os demais membros não adicionam conector próprio: eles encontram o conector da empresa na página de conectores e clicam em <strong>Conectar</strong>.</p>
+            <p>Atenção: as configurações de login não podem ser editadas depois. Para trocar, é preciso remover o conector e adicionar de novo, e quem já estava conectado precisa refazer o login.</p>
+
+            <h3>Passo 6: ajuste as permissões de cada ferramenta</h3>
+            <p>Na página do conector, cada ferramenta pode ficar pedindo aprovação a cada uso, ser liberada com <strong>Permitir sempre</strong> ou ser bloqueada. Uma regra prática:</p>
+            <ul>
+              <li>Consultas: pode liberar com “Permitir sempre” depois dos testes.</li>
+              <li>Qualquer ferramenta que altera dados, envia mensagem ou mexe em valores: deixe pedindo aprovação.</li>
+              <li>Ferramentas que ninguém vai usar: bloqueie.</li>
+            </ul>
+            <p>Um cuidado que pouca gente conhece: no modo de pesquisa aprofundada (Research), o Claude pode chamar ferramentas dos conectores sem pedir nova aprovação. A orientação da Anthropic é desativar as ferramentas de escrita antes de usar esse modo.</p>
+
+            <h3>Passo 7: teste com perguntas reais e leia os registros</h3>
+            <p>Peça para duas ou três pessoas usarem por uma semana, com as perguntas do passo 1 escritas do jeito delas, inclusive com nome de cliente incompleto. Confira as respostas contra o sistema e leia o registro de chamadas do servidor: é ali que aparecem as descrições que precisam ser reescritas e as ferramentas que faltam.</p>
+            <!-- TODO RAFAEL: um erro ou surpresa real que apareceu nos testes de um servidor MCP seu (por exemplo, uma pergunta que a equipe fazia de um jeito que você não previu, ou a IA escolhendo a ferramenta errada), e o que você mudou. -->
+          </section>
+
+          <section>
+            <h2 id="extensao-local">Caminho 3: dados que ficam num computador</h2>
+            <p>Às vezes o dado não está num sistema na nuvem, e sim numa pasta de rede, num programa instalado no computador do financeiro ou num banco de dados que não pode ser exposto. Para esses casos, o Claude Desktop aceita extensões: um pacote com extensão <code>.mcpb</code> que instala um servidor MCP local, rodando com as permissões do usuário daquele computador.</p>
+            <p>Nos planos Team e Enterprise, os proprietários decidem se extensões podem ser instaladas e podem limitá-las a uma lista aprovada. A limitação: só funciona no Claude Desktop daquele computador, não no navegador nem no celular.</p>
+          </section>
+
+          <section>
+            <h2 id="erros-comuns">Erros que mais travam a conexão</h2>
+            <ol class="post-steps">
+              <li><strong>“Funciona no meu computador, mas não no Claude.”</strong> O servidor está acessível só na rede interna. Lembre que quem conecta é a nuvem da Anthropic.</li>
+              <li><strong>Endereço com porta diferente.</strong> Algo como <code>https://empresa.com.br:8443/mcp</code> não funciona. Use a porta 443.</li>
+              <li><strong>Firewall ou proteção do site bloqueando.</strong> Respostas 403 ou 429 costumam ser o firewall ou o serviço anti-robô barrando as chamadas da Anthropic.</li>
+              <li><strong>Login que expira e não renova.</strong> Para o OAuth funcionar sem pedir login toda hora, o servidor precisa emitir tokens de renovação (refresh tokens).</li>
+              <li><strong>Uma chave para todos.</strong> Funciona no teste e vira problema em produção: ninguém sabe quem pediu o quê e todos veem tudo.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2 id="depois">Depois que conecta: o servidor precisa de dono</h2>
+            <p>O servidor MCP fica entre dois lados que mudam. O protocolo evolui (a política do projeto dá pelo menos doze meses antes de remover o que foi descontinuado), o seu sistema ganha campos e regras novas, e a equipe, depois de usar, sempre pede uma pergunta a mais.</p>
+            <p>Por isso, trate o servidor como um sistema em produção: alguém monitora, lê os registros, atualiza as bibliotecas e acrescenta ferramentas. Sem esse cuidado, ele para de responder num dia qualquer e a equipe volta às planilhas.</p>
+          </section>
+
+          <section>
+            <h2 id="faq">Perguntas frequentes</h2>
+
+            <h3>Dá para conectar o Claude no plano gratuito?</h3>
+            <p>Sim. Conectores personalizados estão disponíveis em todos os planos, mas o plano gratuito permite apenas um. Em empresa, os planos Team e Enterprise dão controle central de quem adiciona e quem usa cada conector.</p>
+
+            <h3>Preciso de programador para conectar o Claude ao meu sistema?</h3>
+            <p>Para ativar um conector pronto do fornecedor, não. Para construir um servidor MCP próprio, sim: é desenvolvimento de software, com atenção especial a login, permissões e registro das chamadas.</p>
+
+            <h3>Meu sistema roda só na rede interna. Dá para conectar?</h3>
+            <p>Dá, com ajustes. O Claude acessa conectores a partir da nuvem da Anthropic, então é preciso liberar as faixas de IP da Anthropic no firewall, usar o túnel disponível no plano Enterprise ou, se os dados estão num computador específico, usar uma extensão local do Claude Desktop.</p>
+
+            <h3>O mesmo servidor funciona no ChatGPT?</h3>
+            <p>Sim, esse é o objetivo do padrão MCP. Ainda assim, teste nos dois, porque cada assistente decide de um jeito quando chamar cada ferramenta.</p>
+
+            <h3>Posso mudar o tipo de login depois de adicionar o conector?</h3>
+            <p>Não diretamente. As configurações de autenticação não podem ser editadas: é preciso remover o conector, adicionar de novo e pedir para as pessoas refazerem o login. Por isso vale decidir o método de login antes de liberar para a equipe.</p>
+          </section>
+
+          <section>
+            <h2 id="proximo-passo">Por onde começar na sua empresa</h2>
+            <p>Verifique primeiro se o sistema que você usa já tem conector para o Claude. Se tiver, ative, teste com uma pessoa e só então libere. Se não tiver, escreva as cinco perguntas que a equipe mais faz e descubra se o sistema tem API: com essas duas respostas, dá para estimar o tamanho do servidor.</p>
+            <p>A DevBatista desenvolve <a href="/servidores-mcp">servidores MCP sob medida</a>, ligados aos sistemas que a empresa já usa, com login por usuário e registro de cada consulta, e cuida deles depois da entrega dentro do <a href="/tech-partner">Tech Partner</a>. Se o sistema ainda não tem API, o primeiro passo pode ser uma <a href="/integracoes-entre-plataformas">integração entre plataformas</a>.</p>
+          </section>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container relative">
+          <div class="cta-final">
+            <h2>Quer conectar o Claude aos sistemas da sua empresa?</h2>
+            <p>
+              Faça o Diagnóstico Tecnológico: leva cerca de 2 minutos e ajuda a entender o seu cenário
+              e o caminho mais adequado, mesmo que ele não passe por um projeto agora.
+            </p>
+            <div class="cta-final-actions">
+              <a data-lead-modal="blog-conectar-claude-sistema-mcp" href="https://wa.me/5511991308008?text=Ol%C3%A1%21%20Li%20o%20artigo%20sobre%20como%20conectar%20o%20Claude%20ao%20sistema%20da%20empresa%20e%20gostaria%20de%20conversar." class="btn-wa btn-lg" target="_blank" rel="noopener noreferrer">Fazer o diagnóstico</a>
+              <a href="/servidores-mcp" class="btn-secondary btn-lg">Conhecer servidores MCP</a>
+            </div>
+            <p class="cta-final-note">Sem compromisso e sem proposta automática.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid footer-grid-4">
+        <div>
+          <a href="/" class="u-inline-block-mb-5" aria-label="DevBatista - página inicial">
+            <img src="/images/logo.png" alt="DevBatista" class="u-footer-logo" width="150" height="32">
+          </a>
+          <p class="u-footer-desc">
+            Consultoria e soluções em tecnologia para empresas. Atuamos em projetos pontuais
+            e como parceiro tecnológico contínuo em consultoria, desenvolvimento de software,
+            automação, integrações e inteligência artificial.
+          </p>
+          <div class="footer-social">
+            <a href="https://github.com/devbatista" target="_blank" rel="noopener noreferrer" aria-label="GitHub da DevBatista"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+            <a href="https://linkedin.com/company/devbatista" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da DevBatista"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://instagram.com/_devbatista" target="_blank" rel="noopener noreferrer" aria-label="Instagram da DevBatista"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+            <a href="mailto:rafael@devbatista.com" aria-label="Enviar e-mail para a DevBatista"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Soluções</h2>
+          <a href="/automacao-whatsapp" class="footer-link">Atendimento com IA no WhatsApp</a>
+          <a href="/automacao-de-tarefas-com-ia" class="footer-link">Automação de tarefas com IA</a>
+          <a href="/servidores-mcp" class="footer-link">Servidores MCP para IA</a>
+          <a href="/sistemas-web-sob-medida" class="footer-link">Sistemas web sob medida</a>
+          <a href="/integracoes-entre-plataformas" class="footer-link">Integrações entre plataformas</a>
+          <a href="/solucoes#consultoria" class="footer-link">Consultoria de TI</a>
+          <a href="/solucoes#software" class="footer-link">Desenvolvimento de Software</a>
+          <a href="/solucoes#aplicativos" class="footer-link">Aplicativos</a>
+          <a href="/solucoes#sites" class="footer-link">Sites e Landing Pages</a>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Modelos</h2>
+          <a href="/tech-partner" class="footer-link">Tech Partner</a>
+          <a href="/tech-partner#cto" class="footer-link">CTO as a Service</a>
+          <a href="/tech-partner#automacao-gerenciada" class="footer-link">Automação e IA Gerenciada</a>
+          <a href="/para-agencias" class="footer-link">Para Agências</a>
+          <a href="/projetos" class="footer-link">Projetos pontuais</a>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Empresa</h2>
+          <a href="/" class="footer-link">Início</a>
+          <a href="/sobre" class="footer-link">Sobre</a>
+          <a href="/produtos" class="footer-link">Produtos e Cases</a>
+          <a href="/projetos" class="footer-link">Projetos</a>
+          <a href="/faq" class="footer-link">Perguntas frequentes</a>
+          <a href="/contato" class="footer-link">Contato</a>
+          <a href="/sua-empresa-esta-perdendo-dinheiro-com-a-ti-sem-perceber" class="footer-link">E-book gratuito</a>
+          <a href="/politica-de-privacidade" class="footer-link">Política de Privacidade</a>
+          <a href="/termos-de-uso" class="footer-link">Termos de Uso</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 DevBatista. Todos os direitos reservados. CNPJ: 61.408.507/0001-73</p>
+        <p class="u-letter-spacing-015">&lt; built with code /&gt;</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5511991308008?text=Ol%C3%A1%21%20Encontrei%20a%20DevBatista%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20de%20tecnologia%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer"
+     aria-label="Falar com a DevBatista no WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.470 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.26-8.24"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="/js/main.js?v=5" defer></script>
+  <script src="/js/lead-quiz.js?v=1" defer></script>
+  <script src="/js/visitas.js?v=3" defer></script>
+</body>
+</html>
