@@ -22,13 +22,13 @@ Status possíveis: `pendente`, `em revisão (PR #n)`, `publicado`, `descartado`.
 | 3 | Sistema sob medida ou software pronto: como decidir sem desperdiçar dinheiro | sistema sob medida ou software pronto | /sistemas-web-sob-medida | sistema-sob-medida-ou-software-pronto | publicado |
 | 4 | Integração entre sistemas: como acabar com o retrabalho e as planilhas paralelas | integração entre sistemas empresa | /integracoes-entre-plataformas | integracao-entre-sistemas | publicado |
 | 5 | Automação no WhatsApp para pequenas empresas: o que dá para automatizar (e o que não deve) | automação whatsapp pequenas empresas | /automacao-whatsapp | automacao-whatsapp-pequenas-empresas | publicado |
-| 6 | Quanto custa desenvolver um sistema sob medida: o que pesa no preço | quanto custa desenvolver um sistema | /sistemas-web-sob-medida | quanto-custa-desenvolver-sistema | em revisão (PR #27) |
+| 6 | Quanto custa desenvolver um sistema sob medida: o que pesa no preço | quanto custa desenvolver um sistema | /sistemas-web-sob-medida | quanto-custa-desenvolver-sistema | publicado |
 
 ## Posts semanais (a partir do segundo mês)
 
 | # | Título provisório | Busca-alvo | Linka para | Slug | Status |
 |---|---|---|---|---|---|
-| 7 | Como conectar o Claude ao sistema da sua empresa com MCP: passo a passo | conectar claude sistema mcp | /servidores-mcp | | pendente |
+| 7 | Como conectar o Claude ao sistema da sua empresa com MCP: passo a passo | conectar claude sistema mcp | /servidores-mcp | conectar-claude-sistema-mcp | em revisão (PR #28) |
 | 8 | Manutenção de sistemas: por que o custo mensal sai mais barato que o conserto | manutenção de sistemas empresa | /tech-partner | | pendente |
 | 9 | 7 sinais de que sua empresa já precisa de um sistema próprio | quando ter sistema próprio empresa | /sistemas-web-sob-medida | | pendente |
 | 10 | Como integrar ERP, e-commerce e CRM sem digitar a mesma informação duas vezes | integrar erp com ecommerce | /integracoes-entre-plataformas | | pendente |
